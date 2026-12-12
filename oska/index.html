@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OSKA: Open-Schema Skeleton Construction for Diverse Animal Anatomy</title>
+  <meta name="description" content="OSKA infers an image-specific anatomical skeleton from a single photograph: which landmarks apply, how they connect, where they lie, and whether each can be located. With VerteSkel, a benchmark of 100 vertebrate species across ten body plans.">
+  <link rel="icon" href="/assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cousine:wght@400;700&family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <a href="https://jerrygcding.github.io/" class="home">Tianye Ding</a>
+  <span class="sections">
+    <a href="#task">Task</a><a href="#method">Method</a><a href="#results">Results</a><a href="#verteskel">VerteSkel</a><a href="#bibtex">BibTeX</a>
+  </span>
+</nav>
+
+<header class="masthead">
+  <h1><span class="name">OSKA</span><span class="subtitle">Open-Schema Skeleton Construction for Diverse Animal Anatomy</span></h1>
+  <p class="authors">
+    <a href="https://jerrygcding.github.io/">Tianye Ding</a>
+    <a href="https://www.cs.utexas.edu/~huangqx/index.html">Qixing Huang</a>
+    <a href="https://geopavlakos.github.io/">Georgios Pavlakos</a>
+  </p>
+  <p class="affiliation">University of Texas at Austin</p>
+  <div class="links">
+    <span class="button disabled" title="arXiv link coming soon">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      Paper <small>coming soon</small>
+    </span>
+    <a class="button" href="https://github.com/JerryGCDing/OSKA">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      Code
+    </a>
+    <a class="button" href="https://huggingface.co/datasets/GCaesar/VerteSkel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1.4446 11.5059c0 1.1021.1673 2.1585.4847 3.1563-.0378-.0028-.0691-.0058-.1058-.0058-.4209 0-.8015.16-1.0704.4512-.3454.3737-.4984.8335-.4316 1.293a1.576 1.576 0 0 0 .2148.5978c-.2319.1864-.4018.4456-.4844.7578-.0646.2448-.131.7543.2149 1.2794a1.4552 1.4552 0 0 0-.0625.1055c-.208.3923-.2207.8372-.0371 1.25.2783.6258.9696 1.1175 2.3126 1.6467.8356.3292 1.5988.5411 1.6056.543 1.1046.2847 2.104.4277 2.969.4277 1.4173 0 2.4754-.3849 3.1525-1.1446 1.538.2651 2.791.1403 3.592.006.6773.7555 1.7332 1.1387 3.1467 1.1387.8649 0 1.8643-.143 2.969-.4278.0068-.0019.77-.2138 1.6056-.543 1.343-.5292 2.0343-1.0208 2.3126-1.6466.1836-.4129.171-.8577-.037-1.25a1.4685 1.4685 0 0 0-.0626-.1056c.346-.525.2795-1.0346.2149-1.2793-.0826-.3122-.2525-.5714-.4844-.7579.11-.1816.1831-.3788.2148-.5977.0669-.4595-.0862-.9193-.4316-1.293-.2688-.2913-.6495-.4513-1.0704-.4513-.0209 0-.0376.0008-.0588.0018.3162-.9966.4846-2.0518.4846-3.1523 0-5.807-4.7362-10.5144-10.5789-10.5144-5.8426 0-10.5788 4.7073-10.5788 10.5144Zm10.5788-9.4831c5.2727 0 9.5476 4.246 9.5476 9.483a9.4201 9.4201 0 0 1-.2696 2.2365c-.0039-.0047-.0079-.011-.0117-.0156-.274-.3255-.6679-.5059-1.1075-.5059-.352 0-.714.1155-1.0763.3438-.2403.1517-.5058.422-.7793.7598-.2534-.3492-.608-.5832-1.0137-.6465a1.5174 1.5174 0 0 0-.2344-.0176c-.9263 0-1.4828.7993-1.6935 1.5177-.1046.2426-.6065 1.3482-1.3614 2.0978-1.1681 1.1601-1.4458 2.3534-.8396 3.6382-.843.1029-1.5836.0927-2.365-.006.5906-1.212.3626-2.4388-.8426-3.6322-.755-.7496-1.2568-1.8552-1.3614-2.0978-.2107-.7184-.7673-1.5177-1.6935-1.5177-.078 0-.1568.0054-.2344.0176-.4057.0633-.7604.2973-1.0137.6465-.2735-.3379-.539-.6081-.7794-.7598-.3622-.2283-.7243-.3438-1.0762-.3438-.4266 0-.8094.171-1.0821.4786a9.4208 9.4208 0 0 1-.2598-2.1936c0-5.237 4.2749-9.483 9.5475-9.483zM8.6443 7.0036c-.4838.0043-.9503.2667-1.1934.7227-.3536.6633-.1006 1.4873.5645 1.84.351.1862.4883-.5261.836-.6485.3107-.1095.841.399 1.0078.086.3536-.6634.1025-1.4874-.5625-1.84a1.3659 1.3659 0 0 0-.6524-.1602Zm6.8403 0c-.2199-.002-.4426.05-.6504.1602-.665.3526-.9181 1.1766-.5645 1.84.1669.313.6971-.1955 1.0079-.086.3476.1224.4867.8347.838.6485.6649-.3527.916-1.1767.5624-1.84-.243-.456-.7096-.7184-1.1934-.7227Zm-9.7565 1.418a.8768.8768 0 0 0-.877.877c0 .4846.3925.877.877.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zm12.6434 0c-.4845 0-.879.3925-.879.877 0 .4846.3945.877.879.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zM8.7927 11.459c-.179-.003-.2793.1107-.2793.416 0 .8097.3874 2.125 1.4279 2.924.207-.7123 1.3453-1.2832 1.5079-1.2012.2315.1167.2191.4417.6074.7266.3884-.285.374-.6098.6056-.7266.1627-.082 1.3009.4889 1.5079 1.2012 1.0404-.799 1.4278-2.1144 1.4278-2.924 0-1.2212-1.583.6402-3.5413.6485-1.4686-.0061-2.7266-1.0558-3.2639-1.0645zM4.312 14.4768c.5792.365 1.6964 2.2751 2.1056 3.0177.1371.2488.371.3536.582.3536.4188 0 .7465-.4138.0391-.9395-1.0636-.791-.6914-2.0846-.1836-2.1642a.4302.4302 0 0 1 .0664-.004c.4616 0 .666.7892.666.7892s.5959 1.4898 1.6213 2.508c.942.9356 1.062 1.703.4961 2.6661-.0164-.004-.0159.0236-.1484.2149-.1853.2673-.4322.4688-.7188.6152-.5062.2269-1.1397.2696-1.7833.2696-1.037 0-2.1017-.1824-2.6975-.336-.0293-.0075-3.6505-.9567-3.1916-1.8224.0771-.1454.2033-.2031.3633-.2031.6463 0 1.823.9551 2.3283.9551.113 0 .196-.0865.2285-.2031.2249-.8045-3.2787-1.0522-2.9846-2.1642.0519-.1967.193-.2757.3907-.2754.854 0 2.7704 1.4923 3.172 1.4923.0307 0 .0525-.0085.0645-.0274.2012-.3227.1096-.5865-1.3087-1.4395-1.4182-.8533-2.4315-1.329-1.8653-1.9416.0651-.0707.1574-.1015.2695-.1015.8611.0002 2.8948 1.84 2.8948 1.84s.5487.5683.8809.5683c.0762 0 .1416-.0315.1855-.1054.2355-.3946-2.1858-2.2183-2.3224-2.971-.0926-.51.0641-.7676.3555-.7676-.0006.008.1701-.0285.4942.1759zm16.2257.5918c-.1366.7526-2.5579 2.5764-2.3224 2.9709.044.074.1092.1055.1855.1055.3321 0 .881-.5684.881-.5684s2.0336-1.8397 2.8947-1.84c.1121 0 .2044.0308.2695.1016.5662.6125-.447 1.0882-1.8653 1.9415-1.4183.853-1.51 1.1168-1.3087 1.4396.012.0188.0337.0273.0644.0273.4016 0 2.3181-1.4923 3.1721-1.4923.1977-.0002.3388.0787.3907.2754.294 1.112-3.2095 1.3597-2.9846 2.1642.0325.1166.1156.2032.2285.2032.5054 0 1.682-.9552 2.3283-.9552.16 0 .2862.0577.3633.2032.459.8656-3.1623 1.8149-3.1916 1.8224-.5958.1535-1.6605.336-2.6975.336-.6351 0-1.261-.0409-1.7638-.2599-.2949-.1472-.5488-.3516-.7383-.625-.0411-.0682-.1026-.1476-.1426-.205-.5726-.9679-.455-1.7371.4903-2.676 1.0254-1.0182 1.6212-2.508 1.6212-2.508s.2044-.7891.666-.7891a.4318.4318 0 0 1 .0665.0039c.5078.0796.88 1.3732-.1836 2.1642-.7074.5257-.3797.9395.039.9395.211 0 .445-.1047.5821-.3535.4092-.7426 1.5264-2.6527 2.1056-3.0178.5588-.3524.99-.1816.8497.5918z"/></svg>
+      VerteSkel benchmark
+    </a>
+    <a class="button" href="#bibtex">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5L1.5 8 5 12.5M11 3.5L14.5 8 11 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      BibTeX
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <section class="explorer" id="explorer" aria-label="Skeleton explorer">
+    <div class="stage-col">
+      <div class="stage" id="stage">
+        <svg id="canvas" role="img" aria-label="Photograph with skeleton overlay"></svg>
+        <div class="stage-label" id="stage-label"></div>
+      </div>
+      <div class="animals" id="animals" role="tablist" aria-label="Example animals"></div>
+      <p class="credit" id="credit"></p>
+    </div>
+    <aside class="panel">
+     <div class="panel-inner">
+      <div class="views" id="views" role="tablist" aria-label="Skeleton source"></div>
+      <p class="view-note" id="view-note"></p>
+      <p class="counts" id="counts"></p>
+      <div class="list" id="list"></div>
+      <p class="legend" id="legend"></p>
+     </div>
+    </aside>
+  </section>
+
+  <p class="lead">
+    <strong>OSKA</strong> infers <em>the anatomical skeleton itself</em> from a single image: which landmarks are
+    applicable, how they connect, where they lie, and whether their locations can be reliably established.
+  </p>
+
+  <section class="section" id="abstract">
+    <h2>Abstract</h2>
+    <p>
+      Animal pose estimation typically localizes predefined anatomical landmarks, but the diversity of animal anatomy
+      makes this assumption limiting. Different animals require different landmarks, connections, and skeletal
+      representations. We introduce <em>open-schema skeleton construction</em>, a task in which the anatomical skeleton
+      itself must be inferred from a single image, including which landmarks are applicable, how they connect, where
+      they lie, and whether their locations can be reliably established. We propose <strong>OSKA</strong>, a
+      training-free agentic framework that leverages the anatomical knowledge of vision-language models (VLMs) to
+      construct image-specific skeletons. Rather than predicting the entire skeleton at once, OSKA <strong>first
+      identifies anatomical parts and their connections</strong>, then <strong>progressively grounds individual
+      landmarks</strong> using local visual evidence and previously established structure, withholding coordinates that
+      the image does not support. We further introduce <strong>VerteSkel</strong>, an expert-adjudicated benchmark
+      spanning 100 vertebrate species across ten body plans. Our experiments reveal that directly prompting a frontier
+      VLM <strong>frequently fails to localize anatomical joints, even when their identities are provided</strong>.
+      Without a predefined landmark schema, OSKA achieves 58.7% joint coverage, compared with 47.2% for direct
+      prediction using the same VLM and 57.9% for individual annotators scored against the adjudicated reference. With
+      the reference landmark inventory provided, OSKA improves joint coverage from 48.4% to 61.2%.
+    </p>
+  </section>
+
+  <section class="section" id="task">
+    <h2>Open-schema skeleton construction</h2>
+    <figure>
+      <img src="static/figures/teaser.webp" width="2200" height="998" loading="lazy"
+           alt="Conventional localization of a fixed landmark list versus open-schema skeleton construction, with OSKA Open predictions on a cat, a chicken and a nurse shark">
+      <figcaption>
+        <strong>Top left:</strong> conventional methods localize supplied landmarks, assuming a predefined skeleton schema.
+        <strong>Top right:</strong> our task instead infers the image-specific landmark inventory, connectivity, locations,
+        and placement statuses from general anatomical knowledge. <strong>Bottom:</strong> OSKA predictions in the Open
+        setting, without species labels or landmark definitions. Colors denote anatomical parts:
+        <span class="c-axial">axial</span>, <span class="c-forelimbs">forelimbs, wings, and pectoral fins</span>,
+        <span class="c-hindlimbs">hindlimbs and pelvic fins</span>, <span class="c-tail">tail</span>, and
+        <span class="c-median">unpaired fins</span>.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="method">
+    <h2>How OSKA builds a skeleton</h2>
+    <p class="intro">
+      OSKA <strong>separates the prediction of the skeleton’s structure from the localization of individual
+      landmarks</strong>. A pretrained VLM, without task-specific training, first identifies anatomical parts and their
+      connections, then grounds landmarks one at a time from local visual evidence and the structure already
+      established, <strong>withholding coordinates that the image does not support</strong>.
+    </p>
+    <figure>
+      <img src="static/figures/pipeline.webp" width="2200" height="724" loading="lazy"
+           alt="Overview of OSKA: global anatomical planning, part-wise construction (inspect, declare, ground), completed skeleton, critics, context management with auxiliary 3D reconstruction and persistent structured state">
+      <figcaption>
+        Independent VLM critics review the plan, each part, and the whole skeleton; auxiliary 3D views provide optional
+        evidence for occluded anatomy.
+      </figcaption>
+    </figure>
+
+    <h3>One run, stage by stage</h3>
+    <div class="stepper">
+      <ol class="stages" id="stages">
+        <li class="stage-group">Planning</li>
+        <li><button type="button" data-clip="01_detect" data-note="A detector supplies the subject region.">Detection</button></li>
+        <li><button type="button" data-clip="02_plan" data-note="The VLM identifies the body plan, orientation and main parts, and orders them: the axial structure first, then the appendages.">Global anatomical planning</button></li>
+        <li><button type="button" data-clip="03_plan_critic" data-note="An independent critic reviews the plan.">Plan critic</button></li>
+        <li class="stage-group">Auxiliary 3D</li>
+        <li><button type="button" data-clip="04_reconstruction_gate" data-note="SAM 3 segments the animal and SAM 3D Objects reconstructs it; the VLM accepts the reconstruction after inspecting its projection against the photograph.">Reconstruction</button></li>
+        <li><button type="button" data-clip="05_six_faces" data-note="Six orthographic views along the estimated anatomical axes expose depth and bilateral structure.">Six orthographic views</button></li>
+        <li class="stage-group">Part-wise construction</li>
+        <li><button type="button" data-clip="06_part_declare" data-note="For the forelimbs, the agent declares the landmarks and their parent–child connections.">Declare</button></li>
+        <li><button type="button" data-clip="07_part_place" data-note="Each landmark is described, picked and placed, with its status and supporting evidence.">Ground: describe, pick, place</button></li>
+        <li><button type="button" data-clip="08_part_critic_revise" data-note="The part critic reviews the forelimbs and requests a correction.">Part critic</button></li>
+        <li><button type="button" data-clip="09_part_correction" data-note="The agent corrects the flagged landmarks; the framework validates the correction without another review cycle.">Part correction</button></li>
+        <li class="stage-group">Completed skeleton</li>
+        <li><button type="button" data-clip="10_skeleton_critic_revise" data-note="The whole-skeleton critic reviews the complete skeleton and requests a correction.">Whole critic</button></li>
+        <li><button type="button" data-clip="11_skeleton_correction" data-note="One correction to the complete skeleton.">Whole-skeleton correction</button></li>
+        <li><button type="button" data-clip="12_final_skeleton" data-note="The completed image-specific skeleton.">Completed skeleton</button></li>
+      </ol>
+      <div class="player">
+        <video id="stage-video" controls muted playsinline preload="metadata"></video>
+        <p class="stage-note" id="stage-note"></p>
+        <p class="caption">OSKA in the Open setting on a VerteSkel red panda (GPT-6 Astra, one run), played at 1.5×
+          speed with long model text omitted. Each clip plays into the next.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="results">
+    <h2>Qualitative results</h2>
+    <h3>Fixed keypoint schemas versus open-schema construction</h3>
+    <div class="compare">
+      <div class="compare-head"><span></span><span>Ground Truth</span><span>X-Pose</span><span>GKDT-H</span><span>Ours (Open)</span></div>
+      <div class="compare-row"><span class="tag">(a)</span>
+        <img src="static/figures/comparison/026_mammal_proboscis_monkey_gt.webp" loading="lazy" alt="Proboscis monkey, ground truth">
+        <img src="static/figures/comparison/026_mammal_proboscis_monkey_xpose.webp" loading="lazy" alt="Proboscis monkey, X-Pose">
+        <img src="static/figures/comparison/026_mammal_proboscis_monkey_gkdt.webp" loading="lazy" alt="Proboscis monkey, GKDT-H">
+        <img src="static/figures/comparison/026_mammal_proboscis_monkey_ours.webp" loading="lazy" alt="Proboscis monkey, OSKA Open"></div>
+      <div class="compare-row"><span class="tag">(b)</span>
+        <img src="static/figures/comparison/095_fish_reef_manta_ray_gt.webp" loading="lazy" alt="Reef manta ray, ground truth">
+        <img src="static/figures/comparison/095_fish_reef_manta_ray_xpose.webp" loading="lazy" alt="Reef manta ray, X-Pose">
+        <img src="static/figures/comparison/095_fish_reef_manta_ray_gkdt.webp" loading="lazy" alt="Reef manta ray, GKDT-H">
+        <img src="static/figures/comparison/095_fish_reef_manta_ray_ours.webp" loading="lazy" alt="Reef manta ray, OSKA Open"></div>
+      <div class="compare-row"><span class="tag">(c)</span>
+        <img src="static/figures/comparison/009_mammal_fossa_gt.webp" loading="lazy" alt="Fossa, ground truth">
+        <img src="static/figures/comparison/009_mammal_fossa_xpose.webp" loading="lazy" alt="Fossa, X-Pose">
+        <img src="static/figures/comparison/009_mammal_fossa_gkdt.webp" loading="lazy" alt="Fossa, GKDT-H">
+        <img src="static/figures/comparison/009_mammal_fossa_ours.webp" loading="lazy" alt="Fossa, OSKA Open"></div>
+    </div>
+    <p class="caption">Ground truth, X-Pose with the fixed 17-keypoint schema, GKDT-H given the reference landmark list
+      (Oracle), and OSKA given only the image (Open), on (a) a common body plan, (b) anatomy that defies fixed keypoint
+      schemas, and (c) a case that requires precise grounding. <strong>OSKA builds instance-specific skeletons,
+      including sampled tail and fin chains, without a predefined layout.</strong></p>
+
+    <h3>One-shot prediction versus OSKA</h3>
+    <div class="compare">
+      <div class="compare-head"><span></span><span>Ground Truth</span><span>Direct VLM</span><span>Single Prompt</span><span>OSKA</span></div>
+      <div class="compare-row"><span class="tag">(a)</span>
+        <img src="static/figures/comparison_supp/041_mammal_tarsiers_gt.webp" loading="lazy" alt="Tarsier, ground truth">
+        <img src="static/figures/comparison_supp/041_mammal_tarsiers_direct.webp" loading="lazy" alt="Tarsier, direct VLM">
+        <img src="static/figures/comparison_supp/041_mammal_tarsiers_single.webp" loading="lazy" alt="Tarsier, single prompt">
+        <img src="static/figures/comparison_supp/041_mammal_tarsiers_oska.webp" loading="lazy" alt="Tarsier, OSKA"></div>
+      <div class="compare-row"><span class="tag">(b)</span>
+        <img src="static/figures/comparison_supp/012_mammal_big_brown_bat_gt.webp" loading="lazy" alt="Big brown bat, ground truth">
+        <img src="static/figures/comparison_supp/012_mammal_big_brown_bat_direct.webp" loading="lazy" alt="Big brown bat, direct VLM">
+        <img src="static/figures/comparison_supp/012_mammal_big_brown_bat_single.webp" loading="lazy" alt="Big brown bat, single prompt">
+        <img src="static/figures/comparison_supp/012_mammal_big_brown_bat_oska.webp" loading="lazy" alt="Big brown bat, OSKA"></div>
+      <div class="compare-row"><span class="tag">(c)</span>
+        <img src="static/figures/comparison_supp/065_bird_penguins_gt.webp" loading="lazy" alt="Penguin, ground truth">
+        <img src="static/figures/comparison_supp/065_bird_penguins_direct.webp" loading="lazy" alt="Penguin, direct VLM">
+        <img src="static/figures/comparison_supp/065_bird_penguins_single.webp" loading="lazy" alt="Penguin, single prompt">
+        <img src="static/figures/comparison_supp/065_bird_penguins_oska.webp" loading="lazy" alt="Penguin, OSKA"></div>
+    </div>
+    <p class="caption">Direct VLM and single prompt query the same VLM once; the single prompt consolidates OSKA’s
+      instructions. (a) Tarsier (Open): the single-prompt prediction represents the axial structure but
+      <strong>omits the limbs</strong>, whereas OSKA constructs the appendages and tail. (b) Bat (Oracle): OSKA more
+      accurately grounds articulated wing and limb landmarks. (c) Penguin (Oracle): occluded articulations remain
+      difficult to localize even when landmark definitions are supplied.</p>
+  </section>
+
+  <section class="section" id="verteskel">
+    <h2>VerteSkel benchmark</h2>
+    <p class="intro">
+      An <strong>expert-adjudicated benchmark</strong> of 100 iNaturalist photographs of distinct vertebrate species
+      across <strong>ten body plans</strong>. Each image has its own reference skeleton, with landmarks, connectivity,
+      coordinates where locatable, and placement statuses, annotated independently by three annotators and adjudicated
+      by an expert. It is used for evaluation only.
+    </p>
+    <div class="gallery">
+      <figure><img src="static/figures/gallery/clawed_quadruped.webp" width="500" height="333" loading="lazy" alt="Clawed quadruped reference skeleton"><figcaption>Clawed quadruped</figcaption></figure>
+      <figure><img src="static/figures/gallery/bird.webp" width="500" height="333" loading="lazy" alt="Bird reference skeleton"><figcaption>Bird</figcaption></figure>
+      <figure><img src="static/figures/gallery/fish.webp" width="500" height="333" loading="lazy" alt="Fish reference skeleton"><figcaption>Fish</figcaption></figure>
+      <figure><img src="static/figures/gallery/hoofed_quadruped.webp" width="500" height="333" loading="lazy" alt="Hoofed quadruped reference skeleton"><figcaption>Hoofed quadruped</figcaption></figure>
+      <figure><img src="static/figures/gallery/primate.webp" width="500" height="333" loading="lazy" alt="Primate reference skeleton"><figcaption>Primate</figcaption></figure>
+      <figure><img src="static/figures/gallery/bat.webp" width="500" height="333" loading="lazy" alt="Bat reference skeleton"><figcaption>Bat</figcaption></figure>
+      <figure><img src="static/figures/gallery/pinniped.webp" width="500" height="333" loading="lazy" alt="Pinniped reference skeleton"><figcaption>Pinniped</figcaption></figure>
+      <figure><img src="static/figures/gallery/limbless.webp" width="500" height="333" loading="lazy" alt="Limbless reference skeleton"><figcaption>Limbless</figcaption></figure>
+      <figure><img src="static/figures/gallery/cetacean_like.webp" width="500" height="333" loading="lazy" alt="Cetacean-like reference skeleton"><figcaption>Cetacean-like</figcaption></figure>
+      <figure><img src="static/figures/gallery/sea_turtle.webp" width="500" height="333" loading="lazy" alt="Sea turtle reference skeleton"><figcaption>Sea turtle</figcaption></figure>
+    </div>
+    <p class="caption">Reference annotations, one per body plan. Only landmarks with reference coordinates are drawn;
+      anatomically applicable but unlocatable landmarks are omitted.</p>
+
+    <div class="download">
+      <pre>hf download GCaesar/VerteSkel --repo-type dataset --local-dir VerteSkel</pre>
+      <a class="button" href="https://huggingface.co/datasets/GCaesar/VerteSkel">VerteSkel on Hugging Face</a>
+    </div>
+  </section>
+
+  <section class="section" id="bibtex">
+    <h2>BibTeX</h2>
+    <div class="bibtex">
+      <button class="copy" id="copy-bibtex" type="button">Copy</button>
+<pre id="bibtex-text">@article{ding2026oska,
+  title={OSKA: Open-Schema Skeleton Construction for Diverse Animal Anatomy},
+  author={Ding, Tianye and Huang, Qixing and Pavlakos, Georgios},
+  year={2026}
+}</pre>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <details>
+    <summary>Photo credits</summary>
+    <p>VerteSkel photographs from <a href="https://www.inaturalist.org/">iNaturalist</a> observers, each under its own
+      license:</p>
+      <ul class="credits">
+        <li>Red Panda (<em>Ailurus fulgens</em>): (c) gyou, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/401519254">iNaturalist</a></li>
+        <li>Maned Wolf (<em>Chrysocyon brachyurus</em>): (c) pedrohenriquetunes, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/402620500">iNaturalist</a></li>
+        <li>Fossa (<em>Cryptoprocta ferox</em>): (c) al2411, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/375575747">iNaturalist</a></li>
+        <li>Big Brown Bat (<em>Eptesicus fuscus</em>): (c) gypsy2678, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/402107442">iNaturalist</a></li>
+        <li>Domestic Horse (<em>Equus caballus</em>): (c) moodejo, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/403293568">iNaturalist</a></li>
+        <li>Domestic Cat (<em>Felis catus</em>): (c) Shilpa Gadgil, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/403426542">iNaturalist</a></li>
+        <li>Ring-tailed Lemur (<em>Lemur catta</em>): (c) Luca Boscain, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/400145673">iNaturalist</a></li>
+        <li>Atlantic Spotted Dolphin (<em>Stenella frontalis</em>): (c) Gabriela C Oms, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/401524866">iNaturalist</a></li>
+        <li>Proboscis Monkey (<em>Nasalis larvatus</em>): (c) Bernhard Fischer, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/402935250">iNaturalist</a></li>
+        <li>Pacific Harbor Seal (<em>Phoca vitulina richardii</em>): (c) Marina Bretzner, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/403338928">iNaturalist</a></li>
+        <li>Tarsiers (<em>Tarsiidae</em>): (c) bobgl073, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/389293470">iNaturalist</a></li>
+        <li>Red Fox (<em>Vulpes vulpes</em>): (c) talyairi, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/403395565">iNaturalist</a></li>
+        <li>Common Raven (<em>Corvus corax</em>): (c) Kelvin Skyrme, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/403372084">iNaturalist</a></li>
+        <li>Sandhill Crane (<em>Antigone canadensis</em>): (c) Howard Horne, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/403353005">iNaturalist</a></li>
+        <li>Domestic Chicken (<em>Gallus gallus domesticus</em>): (c) Алексей Лапин, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/403332412">iNaturalist</a></li>
+        <li>Penguins (<em>Spheniscidae</em>): (c) king201312, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/364936785">iNaturalist</a></li>
+        <li>Green Sea Turtle (<em>Chelonia mydas</em>): (c) Jordi14FCB, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/402998667">iNaturalist</a></li>
+        <li>Eastern Garter Snake (<em>Thamnophis sirtalis sirtalis</em>): (c) Don Sutherland, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/403434801">iNaturalist</a></li>
+        <li>Nurse Shark (<em>Ginglymostoma cirratum</em>): (c) sgb1974, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/401230614">iNaturalist</a></li>
+        <li>Reef Manta Ray (<em>Mobula alfredi</em>): (c) pkondrashov, some rights reserved (CC BY-NC), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="https://www.inaturalist.org/observations/402205461">iNaturalist</a></li>
+        <li>Common Mola (<em>Mola mola</em>): (c) Jason Alexander, some rights reserved (CC BY), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <a href="https://www.inaturalist.org/observations/402422372">iNaturalist</a></li>
+      </ul>
+  </details>
+</footer>
+
+<script src="static/js/explorer.js"></script>
+<script src="static/js/page.js"></script>
+</body>
+</html>
