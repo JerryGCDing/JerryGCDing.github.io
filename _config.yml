@@ -174,6 +174,9 @@ collections:
   odtformer:
     output: true
     permalink: /odtformer/:path/
+  oska:
+    output: true
+    permalink: /oska/:path/
   coming-soon:
     output: true
     permalink: /coming-soon/:path/
