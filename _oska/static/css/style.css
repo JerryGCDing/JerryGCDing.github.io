@@ -88,8 +88,6 @@ a:hover { text-decoration-color: var(--ink); }
 }
 .button svg { width: 16px; height: 16px; }
 .button:hover { background: #374151; }
-.button.disabled { background: var(--card); color: var(--muted); border: 1px solid var(--stroke); cursor: default; }
-.button small { font-weight: 400; }
 
 /* ------------------------------------------------------------------ explorer */
 
